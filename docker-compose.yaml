@@ -1,0 +1,39 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: npm run start:dev api-gateway
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./.env
+
+  users:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: npm run start:dev users
+    env_file:
+      - ./.env
+
+  product:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: npm run start:dev product
+    env_file:
+      - ./.env
+
+  logging:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: npm run start:dev logging
+    env_file:
+      - ./.env
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
