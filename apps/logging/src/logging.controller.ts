@@ -11,16 +11,17 @@ export class LoggingController {
   constructor(private readonly loggingService: LoggingService) {}
 
   @MessagePattern(LOGGING_PATTERN.SIGNUP)
-  /**
-   * This function used to create a new user in the logging microservice.
-   * @param data The data is received from the logging service gateway and data to be sent to the logging service of the logging application
-   * @returns The result of the signup operation
-   * @throws {Error} If something went wrong
-   */
   signup(@Payload() data: CreateUserDto) {
     try {
-      console.log('data in controller', data);
-      return this.loggingService.signup(data);
+      const serviceStart = process.hrtime.bigint();
+      const result = this.loggingService.signup(data);
+      const serviceEnd = process.hrtime.bigint();
+      console.log(
+        `
+        [MICROSERVICE] Request for signup received at ${Number(serviceStart) / 1_000_000} ms
+        [MICROSERVICE] Processing time: ${(Number(serviceEnd - serviceStart) / 1_000_000).toFixed(3)} ms`,
+      );
+      return result;
     } catch (e: any) {
       if (e instanceof Error) {
         return {
@@ -34,17 +35,17 @@ export class LoggingController {
   }
 
   @MessagePattern(LOGGING_PATTERN.LOGIN)
-  /**
-   * This function used to login a user in the logging microservice.
-   * @param data The data is received from the logging service gateway and data to be sent to the logging service of the logging application
-   * @returns The result of the login operation
-   * @throws {Error} If something went wrong
-   */
   login(@Payload() data: CreateUserDto) {
-    console.log('data', data);
     try {
-      console.log('data in controller', data);
-      return this.loggingService.login(data);
+      const serviceStart = process.hrtime.bigint();
+      const result = this.loggingService.login(data);
+      const serviceEnd = process.hrtime.bigint();
+      console.log(
+        `
+        [MICROSERVICE] Request for signup received at ${Number(serviceStart) / 1_000_000} ms
+        [MICROSERVICE] Processing time: ${(Number(serviceEnd - serviceStart) / 1_000_000).toFixed(3)} ms`,
+      );
+      return result;
     } catch (e: unknown) {
       if (e instanceof Error) {
         return {
